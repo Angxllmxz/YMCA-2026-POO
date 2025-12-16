@@ -1,0 +1,40 @@
+
+@page
+<div class="container py-4">
+    <p>
+        <a href="/Prestamos/Crear" class="btn btn-success">Nuevo Prestamo</a>
+    </p>
+    <table class="table table-striped table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Usuario</th>
+                <th>Libro</th>
+                <th>Fecha de Préstamo</th>
+                <th>Fecha de Devolución</th>
+                <th width="30"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var prestamo in Prestamos)
+            {
+                <tr>
+                    <td>@prestamo.Usuario.Nombre</td>
+                    <td>@prestamo.Libro.Titulo</td>
+                    <td>@prestamo.FechaPrestamo.ToShortDateString()</td>
+                    <td>@prestamo.FechaDevolucion?.ToShortDateString()</td>
+                    <td>
+                        <a href="/Prestamos/Editar?id=@prestamo.Id" class="btn btn-outline-primary btn-sm">Devolver</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@functions {
+    private readonly PrestamosRepository _db = new PrestamosRepository();
+    public List<Prestamo> Prestamos = new List<Prestamo>();
+    public void OnGet()
+    {
+        Prestamos = _db.GetAll();
+    }
+}
